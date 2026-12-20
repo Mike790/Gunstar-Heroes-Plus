@@ -1,0 +1,25 @@
+# Genesis ROMs, local builds and save states
+*.md
+!README.md
+*.bin
+*.gen
+*.smd
+*.rom
+*.zip
+*.7z
+*.state*
+*.st
+*.srm
+*.sav
+*.ips
+!Gunstar-Heroes-Plus-1.0.ips
+build/
+Checkpoints/
+
+# Local tools and build products
+*.dll
+*.exe
+*.so
+*.o
+__pycache__/
+*.pyc
