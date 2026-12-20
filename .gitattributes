@@ -1,0 +1,5 @@
+*.ips binary
+*.md text eol=lf
+*.s text eol=lf
+*.py text eol=lf
+*.txt text eol=lf
