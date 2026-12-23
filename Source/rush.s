@@ -270,18 +270,27 @@ gun:
         move.w #0x18,0xffffc9ca.w
         moveq #0,d5
         jsr 0x49392.l
-        | Move the gun and escorts from their scrolling spawn edge into view.
+        | The campaign carries the gun from $1cf to $af before the
+        | camera locks. Both launchers count down during that approach.
         lea 0xffffcb00.w,a0
         moveq #2,d7
 position:
         tst.w (a0)
         beq.s positioned
-        move.w #0x170,0x10(a0)
+        move.w #0xaf,0x10(a0)
+        cmpi.w #0x508,(a0)
+        bne.s positioned
+        | One native update runs on entry. Leave 640 / 896 ticks.
+        subi.w #383,0x48(a0)
 positioned:
         lea 96(a0),a0
         dbra d7,position
         jsr 0x497b2.l
-        bra.w flight
+        move.w #0x180,0xffffa410.w
+        move.w #0x180,0xffffa610.w
+        move.w #0x8000,0xffffa49a.w
+        move.w #0x8000,0xffffa69a.w
+        bra.w flight_ready
 seven:
         move.w #0x30,scroll.w
         move.b #0x80,locks.w
@@ -289,9 +298,10 @@ seven:
         lea 0x9586.l,a0
         jsr 0x22de.l
 flight:
-        | Approach from the left. The timed target rises at the center.
+        | Timeron and the Seven Force rematch start on the left.
         move.w #0xc0,0xffffa410.w
         move.w #0xc0,0xffffa610.w
+flight_ready:
         move.w #0xc,0xffffa952.w
         move.w #0xc,0xffffa98c.w
         cmpi.w #30,round.w
@@ -316,6 +326,13 @@ smash:
 tick:
         cmpi.w #magic,active.w
         bne.w native
+        | Keep the turret arena stationary while the last blasts finish.
+        cmpi.w #7,round.w
+        bne.s check_room
+        tst.w seen.w
+        beq.w native
+        rts
+check_room:
         tst.w room.w
         beq.w native
         | Keep the board hidden while the room tiles are being decompressed.
@@ -576,13 +593,16 @@ living:
         | Golden Silver uses the campaign fade into the epilogue.
         cmpi.w #31,d0
         beq.w play
+        cmpi.w #39,d0
+        beq.w black_to_green
         tst.b 0xffffa002.w
         bmi.w win
         cmpi.w #25,d0
         bne.s rooms
         cmpi.w #0x280,boss.w
         bne.w play
-        cmpi.w #0x140,0xffffc984.w
+        | Black Beat Stepper sheds the broken shell before the clear card.
+        cmpi.w #0x14c,0xffffc984.w
         bhs.w win
         bra.w play
 rooms:
@@ -597,7 +617,8 @@ field:
         cmpi.w #4,d0
         blo.w unlock
         bne.s later
-        cmpi.w #0x34,0xffffc984.w
+        | Let Pinky Roader explode and land before the pilots emerge.
+        cmpi.w #0x40,0xffffc984.w
         bhs.w win
         bra.w play
 later:
@@ -613,10 +634,13 @@ aircraft:
         bne.s base
         cmpi.w #0x284,0xffffa800.w
         bne.w play
-        cmpi.w #0x34,0xffffa804.w
+        | Let the airship explosions play up to the final flash.
+        cmpi.w #0x38,0xffffa804.w
         bhs.w win
         bra.w play
 base:
+        cmpi.w #7,d0
+        beq.w turret_finish
         cmpi.w #8,d0
         bls.w unlock
         bra.s city
@@ -629,10 +653,10 @@ city:
         bls.w unlock
         cmpi.w #30,d0
         bne.s soldier_end
-        | The timed ship fight normally waits for a fresh fire press.
+        | Wait for Timeron's bonus tally and its display to finish.
         cmpi.w #0x45c,0xffffc9e0.w
         bne.s watch
-        cmpi.w #0x18,0xffffc9e4.w
+        cmpi.w #0x24,0xffffc9e4.w
         beq.w win
         bra.s watch
 soldier_end:
@@ -685,6 +709,28 @@ fade:
         bra.w advance
 wait:
         jmp 0x13a0.l
+turret_finish:
+        tst.b locks.w
+        bmi.w play
+        | The campaign queues a GO arrow when the turret unlocks.
+        cmpi.w #0x58,0xffff80c2.w
+        bne.s turret_blasts
+        clr.w 0xffff80c2.w
+turret_blasts:
+        addq.w #1,seen.w
+        cmpi.w #36,seen.w
+        bls.w play
+        bra.w win
+black_to_green:
+        | Keep the Ark controller running through the lift and pan.
+        | Change the retry point only once it has spawned Green.
+        cmpi.w #0x2c,scroll.w
+        blo.w play
+        cmpi.w #0x564,0xffffcb60.w
+        bne.w play
+        clr.w seen.w
+        move.w #40,round.w
+        bra.w play
 
 .org 0x1700
 | Set up the final stage controller and its supporting actors without crates.
@@ -759,12 +805,22 @@ unwind:
         bne.w wait
         move.l 0xffffff58.w,0xffffe000.w
         move.b oldscroll.w,0xfffff7e7.w
+        cmpi.w #35,round.w
+        beq.s reset_core
         cmpi.w #31,round.w
         bne.s check_city
         | Golden Silver updates only the moving floor. Remove the wave
         | from the static walls before the native floor update resumes.
-        lea 0xffffe460.w,a1
         move.l 0xffffe400.w,d0
+        bra.s reset_lines
+reset_core:
+        | Core Guard switches to line scroll during its warning. The
+        | perspective effect skips the rail at lines 112-127. Start
+        | plane B at zero there and let the boss write the moving rows.
+        move.l 0xffffe400.w,d0
+        clr.w d0
+reset_lines:
+        lea 0xffffe460.w,a1
         move.w #199,d7
 reset_hall:
         move.l d0,(a1)+
@@ -888,10 +944,12 @@ audience:
         clr.l 0xffffa800.w
         clr.l 0xffffa808.w
         st 0xffffa806.w
-        cmpi.w #40,d0
-        blo.s present
+        | Black's seat must already be empty when Black Fly spawns.
+        | Green's entrance later reuses the same sprite patterns.
         clr.l 0xffffcaa0.w
         st 0xffffcaa6.w
+        cmpi.w #40,d0
+        blo.s present
         | Green enters the arena as a separate actor during this fight.
         clr.l 0xffffca40.w
         st 0xffffca46.w
@@ -1140,8 +1198,8 @@ roll0:
         .word 0xffff
 
 roll1:
-        | PLUS 1.0
-        .word 0xfffa,0x510,0x1a,0x16,0x1f,0x1d,0x0,0x2,0x47,0x1
+        | PLUS 1.2
+        .word 0xfffa,0x510,0x1a,0x16,0x1f,0x1d,0x0,0x2,0x47,0x3
         .word 0xffff
 
 roll2:
@@ -1199,3 +1257,57 @@ plus_art:
         .long 0x00000000,0xaaaa0000,0xcccca000,0xffffca00,0xffffca00,0xfffcaa00,0xfffcaa00,0xcccaa000
         .long 0xaaaaa000,0xaaaa0000,0xca000000,0x41a00000,0x11a00000,0x61a00000,0x71a00000,0x81a00000
         .long 0x91a00000,0x1aa00000,0x1aa00000,0xaa000000,0xaa000000,0xa0000000,0xa0000000,0x00000000
+
+.org 0x3400
+| VBlank has already detected a Start edge from an active player.
+| Block the pause request before $c68 latches the flag and mutes sound.
+| Always allow an existing pause to be released through the native path.
+pause_edge:
+        tst.b d0
+        bmi.s resume_game
+        cmpi.w #magic,active.w
+        bne.s pause_game
+        cmpi.w #0x34,mode.w
+        beq.s ignore_pause
+        tst.w done.w
+        bne.s ignore_pause
+        tst.w incoming.w
+        bne.s ignore_pause
+        | The Palace controller sets up the room before its wave starts.
+        tst.w room.w
+        beq.s pause_game
+        cmpi.w #0x260,boss.w
+        beq.s ignore_pause
+pause_game:
+        jmp 0xc68.l
+resume_game:
+        jmp 0xc78.l
+ignore_pause:
+        rts
+
+.org 0x3480
+timer_bonus:
+        | Enter the native "shot pressed" path before the prompt is drawn.
+        | The game handles both the measured time and the timeout award.
+        cmpi.w #magic,active.w
+        bne.s timer_prompt
+        cmpi.w #30,round.w
+        bne.s timer_prompt
+        jmp 0x4b874.l
+timer_prompt:
+        move.w #0x28,0xffff80c2.w
+        jmp 0x4b844.l
+
+.org 0x34c0
+palace_sound:
+        | The Rush exit wave already played $bb. The Palace board
+        | otherwise queues it again just before starting the room music.
+        cmpi.w #magic,active.w
+        bne.s board_sound
+        tst.w room.w
+        bne.s skip_replay
+board_sound:
+        move.b #0xbb,d0
+        jmp 0x3196.l
+skip_replay:
+        rts

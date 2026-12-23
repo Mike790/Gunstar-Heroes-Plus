@@ -30,10 +30,25 @@ def env(k,v):
         c.cast(v,c.POINTER(c.c_char_p))[0] = directory
         return True
     return k==10
+recording = None
+def audio_batch(ptr,n):
+    if recording is not None:
+        recording.extend(c.string_at(ptr,4*n))
+    return n
+def audio_level(frames):
+    global recording
+    recording = bytearray()
+    try:
+        run(frames)
+        samples = memoryview(recording).cast('h')
+        assert len(samples)
+        return sum(map(abs,samples))//len(samples)
+    finally:
+        recording = None
 callbacks = dict(environment=env, input_poll=c.CFUNCTYPE(None)(lambda:None),
     input_state=inp, video_refresh=c.CFUNCTYPE(None,P,U,U,S)(lambda *args:None),
     audio_sample=c.CFUNCTYPE(None,H,H)(lambda *args:None),
-    audio_sample_batch=c.CFUNCTYPE(S,P,S)(lambda a,n:n))
+    audio_sample_batch=c.CFUNCTYPE(S,P,S)(audio_batch))
 for k,v in callbacks.items():
     getattr(L,'retro_set_'+k)(v)
 L.retro_get_memory_data.restype = P
@@ -634,7 +649,7 @@ for k in (0,1,3,5):
         assert word(0xa204)==4*k and word(0xa400) in (8,0x3ec,0x3fc)
     print('PASS encounter smoke test, stage index',k)
 import rush_tests
-rush_tests.check(ram,run,save,load,put,title)
+rush_tests.check(ram,run,save,load,put,title,audio_level)
 L.retro_unload_game()
 L.retro_deinit()
 

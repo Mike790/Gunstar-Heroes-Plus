@@ -294,8 +294,8 @@ def check(ram,run,save,load,put,title):
             assert not w(0xcb00) and not w(0xcb02)
             if k>=39:
                 assert not w(0xa800) and not w(0xa802)
+                assert not w(0xcaa0) and not w(0xcaa2)
             if k==40:
-                assert not w(0xcaa0)
                 assert not w(0xca40) and not w(0xca42) and w(0xcb60)==0x564
         setup(start,31,count)
         for n in (0,100,320,350):
@@ -389,6 +389,10 @@ def check(ram,run,save,load,put,title):
         for i in range(18000):
             if w(0xa284)!=56 or w(0xff42)!=k:
                 break
+            if k==39:
+                assert not (w(0xcaa0) or w(0xcaa2)), ('Black spectator',i)
+            if 9<=k<=25 and i<175:
+                assert all(ram[a^1]!=0xbb for a in range(0xf80a,0xf80e)), ('wave replay',k,i)
             if 9<=k<=24 and i<175:
                 queue=[ram[a^1] for a in range(0xf80a,0xf80e)]
                 if room_tracks[k-9] in queue:
@@ -399,7 +403,17 @@ def check(ram,run,save,load,put,title):
                 assert ram[0xf765]==0x8a
             if k==32 and w(0x9c00)==0xb8:
                 defeat_ticks+=1
+            if k==40:
+                assert w(0xa284)==56 and not w(0xff50)
+                if w(0xa950)==0x30:
+                    assert w(0xa920)==0x1450 and not w(0xca40)
             if w(0xff44):
+                if not wave:
+                    if k==4: assert w(0xc984)==0x40
+                    if k==6: assert w(0xa804)==0x38
+                    if k==7: assert w(0xa920)==0x380 and w(0xff48)==37
+                    if k==25: assert w(0xc984)==0x14c
+                    if k==30: assert w(0xc9e4)==0x24 and not w(0x80c2) and not w(0x80d0)
                 wave=True
                 exit_ticks.add(w(0xff44))
                 if w(0xff44)==12:
@@ -452,7 +466,12 @@ def check(ram,run,save,load,put,title):
             assert music_started, ('no room track',k)
         if k==32:
             assert defeat_ticks>=200, defeat_ticks
-        if k==31:
+        if k==39:
+            assert not wave and w(0xa284)==56 and w(0xff42)==40
+            assert w(0xcb60)==0x564 and not w(0xca40) and not w(0xcaa0)
+            assert not w(0xff50) and w(0xa950)==0x2c
+            print('PASS',count,'player continuous Black to Green handoff',flush=True)
+        elif k==31:
             assert not wave and w(0xa284)==64, (k,i,w(0xa284),wave)
             assert clear_music and 361<=clear_ticks<400, (clear_music,clear_ticks)
             run()
@@ -487,7 +506,10 @@ def check(ram,run,save,load,put,title):
         start=choose(count)
         expected=(100,)*count
         for k in ORDER:
-            wait(k,count)
+            if k!=40:
+                wait(k,count)
+            else:
+                assert not w(0xff44) and not w(0xff50) and w(0xff42)==40
             assert hp(count)==expected, ('vitality',k,hp(count),expected)
             assert w(0xa20a)==2
             assert w(0xff5c)==0x100

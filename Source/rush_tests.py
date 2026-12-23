@@ -1,7 +1,7 @@
 """Assisted progression and menu tests on Genesis Plus GX. Run via verify.py."""
 ORDER = (*range(8),*range(9,30),32,30,*range(33,41),31)
 
-def check(ram,run,save,load,put,title):
+def check(ram,run,save,load,put,title,audio_level):
     def w(a):
         return ram[a] | ram[a+1]<<8
     def hp(count):
@@ -167,8 +167,8 @@ def check(ram,run,save,load,put,title):
             assert not w(0xcb00) and not w(0xcb02)
             if k>=39:
                 assert not w(0xa800) and not w(0xa802)
+                assert not w(0xcaa0) and not w(0xcaa2)
             if k==40:
-                assert not w(0xcaa0)
                 assert not w(0xca40) and not w(0xca42) and w(0xcb60)==0x564
         setup(start,31,count)
         for n in (0,100,320,350):
@@ -178,7 +178,63 @@ def check(ram,run,save,load,put,title):
             assert len({w(a) for a in range(0xe400+159*4,0xe780,4)})>20
         print('PASS',count,'player Green spectator and Golden Silver scanlines',flush=True)
         print('PASS',count,'player Papaya, forest, rail, city platforms, rooftop cues and audience',flush=True)
+    def transitions(count,start):
+        buttons=('S','') if count==1 else ('','S')
+        for source,dest in ((7,9),(34,35)):
+            setup(start,source,count)
+            put(0xa002,0x8000)  # Trigger the normal exit handler.
+            run()
+            assert w(0xff44)==1
+            assert any(ram[a^1]==0xbb for a in range(0xf80a,0xf80e))
+            for i in range(650):
+                if w(0xa284)==56 and w(0xff42)==dest and not w(0xff50):
+                    if dest==35 or w(0xc980)==0x14:
+                        break
+                # Repeated presses during exit, reload and entry, then hold
+                # through the last tick to check for a deferred pause.
+                press=i%8<4 or 0<w(0xff50)<10
+                run(1,*(buttons if press else ('','')))
+                assert not (w(0xf704)&128), ('paused in transition',source,i)
+            assert i<649
+            run(8,*buttons)
+            run(180)
+            assert not (w(0xf704)&128)
+            assert audio_level(120)>20, ('silent after transition',dest)
+            for paused in (True,False):
+                run(3,*buttons)
+                run(10)
+                assert bool(w(0xf704)&128)==paused
+        run(500)
+        assert ram[0xf7e6]==3
+        assert all(w(0xe402+4*y)==0 for y in range(112,128))
+        assert len({w(0xe402+4*y) for y in range(24,112)})>4
+        print('PASS',count,'player transition audio, gameplay pause and Core Guard rail',flush=True)
+    def gun_battle(count,start):
+        setup(start,33,count)
+        assert all(w(a)>=0x170 for a in (0xa410,0xa610)[:count])
+        assert w(0xcbc0)==0x484 and w(0xcbd0)==0xaf
+        launchers=(0xcb00,0xcb60)
+        assert all(w(a)==0x508 and w(a+16)==0xaf for a in launchers)
+        assert tuple(w(a+0x48) for a in launchers)==(640,896)
+        opened=set()
+        launched=set()
+        for _ in range(1190):
+            for a in (0xa424,0xa624)[:count]:
+                put(a,999)
+            run()
+            for a in launchers:
+                if w(a+4)!=12:
+                    continue
+                opened.add(a)
+                for m in range(0xd400,0xdf00,96):
+                    if w(m)==0x4b0 and w(m+16)==w(a+16) and w(m+20)==w(a+20):
+                        launched.add(a)
+        assert opened==launched==set(launchers), (opened,launched)
+        assert all(w(a)==0 for a in launchers)
+        print('PASS',count,'player 1000mm Gun positioning and both launcher cycles',flush=True)
     def focused(count,start):
+        gun_battle(count,start)
+        transitions(count,start)
         arenas(count,start)
         load(start)
         wait(0,count)
@@ -197,8 +253,20 @@ def check(ram,run,save,load,put,title):
             assert all(w(a+20)==0x140 for a in actors)
         print('PASS',count,'player Pinky Roader entrance and floor',flush=True)
         setup(start,30,count)
-        run(1300,'B','B')
-        assert w(0xff42)==33
+        # Keep fire held. The native bonus must finish without a second press.
+        bonus=None
+        tally=set()
+        for _ in range(1300):
+            run(1,'B','B')
+            if w(0xff42)==30 and w(0xc9e4)==0x20:
+                assert not w(0xff44)
+                tally.add(w(0x80c2))
+                if bonus is None:
+                    bonus=bytes(ram[a^1] for a in range(0x80ce,0x80d2))
+        assert w(0xff42)==33 and tally=={0x40,0x44,0x48} and any(bonus)
+        for player in (0xa400,0xa600)[:count]:
+            assert bytes(ram[(player+a)^1] for a in range(0x65,0x69))==bonus
+        print('PASS',count,'player Timeron automatic bonus and score carry',flush=True)
         for k in (10,18,24):
             setup(start,k,count)
             run(375)
@@ -262,6 +330,10 @@ def check(ram,run,save,load,put,title):
         for i in range(18000):
             if w(0xa284)!=56 or w(0xff42)!=k:
                 break
+            if k==39:
+                assert not (w(0xcaa0) or w(0xcaa2)), ('Black spectator',i)
+            if 9<=k<=25 and i<175:
+                assert all(ram[a^1]!=0xbb for a in range(0xf80a,0xf80e)), ('wave replay',k,i)
             if 9<=k<=24 and i<175:
                 queue=[ram[a^1] for a in range(0xf80a,0xf80e)]
                 if room_tracks[k-9] in queue:
@@ -272,7 +344,17 @@ def check(ram,run,save,load,put,title):
                 assert ram[0xf765]==0x8a
             if k==32 and w(0x9c00)==0xb8:
                 defeat_ticks+=1
+            if k==40:
+                assert w(0xa284)==56 and not w(0xff50)
+                if w(0xa950)==0x30:
+                    assert w(0xa920)==0x1450 and not w(0xca40)
             if w(0xff44):
+                if not wave:
+                    if k==4: assert w(0xc984)==0x40
+                    if k==6: assert w(0xa804)==0x38
+                    if k==7: assert w(0xa920)==0x380 and w(0xff48)==37
+                    if k==25: assert w(0xc984)==0x14c
+                    if k==30: assert w(0xc9e4)==0x24 and not w(0x80c2) and not w(0x80d0)
                 wave=True
                 exit_ticks.add(w(0xff44))
                 if w(0xff44)==12:
@@ -323,7 +405,12 @@ def check(ram,run,save,load,put,title):
             assert music_started, ('no room track',k)
         if k==32:
             assert defeat_ticks>=200, defeat_ticks
-        if k==31:
+        if k==39:
+            assert not wave and w(0xa284)==56 and w(0xff42)==40
+            assert w(0xcb60)==0x564 and not w(0xca40) and not w(0xcaa0)
+            assert not w(0xff50) and w(0xa950)==0x2c
+            print('PASS',count,'player continuous Black to Green handoff',flush=True)
+        elif k==31:
             assert not wave and w(0xa284)==64, (k,i,w(0xa284),wave)
             assert clear_music and 361<=clear_ticks<400, (clear_music,clear_ticks)
             run()
@@ -348,7 +435,10 @@ def check(ram,run,save,load,put,title):
         load(start)
         expected=(100,)*count
         for k in ORDER:
-            wait(k,count)
+            if k!=40:
+                wait(k,count)
+            else:
+                assert not w(0xff44) and not w(0xff50) and w(0xff42)==40
             assert hp(count)==expected, ('vitality',k,hp(count),expected)
             assert w(0xa20a)==2
             progress(k,count)

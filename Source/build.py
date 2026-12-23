@@ -55,6 +55,9 @@ rom.extend(rush.ljust(0x100000,b'\xff'))
 def hook(addr,old,offset,jump=False):
     op = '4ef9' if jump else '4eb9'
     patch(addr,old,op+f'{0x100000+offset:08x}'+'4e71'*((len(old)-12)//4))
+hook(0xc62,'4a006b000012',0x3400,True)
+hook(0x4b83e,'31fc002880c2',0x3480,True)
+hook(0x40ed2,'103c00bb4ef900003196',0x34c0,True)
 hook(0x15854,'3b7c00200092',0x2400)
 hook(0x1b8f0,'41f8a100303c0140',0x2500,True)
 hook(0x38fde,'4eba05ae4e71',0x2900)
@@ -107,7 +110,7 @@ while i<len(rom):
 ips+=b'EOF'
 args.out.mkdir(exist_ok=True,parents=True)
 for ext,buf in [('md',rom),('ips',ips)]:
-    path=args.out/('Gunstar Heroes Plus 1.0.'+ext)
+    path=args.out/('Gunstar Heroes Plus 1.2.'+ext)
     if path.resolve()==args.rom.resolve():
         raise ValueError('Choose a different output path')
     path.write_bytes(buf)

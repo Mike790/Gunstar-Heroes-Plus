@@ -13,6 +13,7 @@
 *.sav
 *.ips
 !Gunstar-Heroes-Plus-1.0.ips
+!Gunstar-Heroes-Plus-1.2.ips
 build/
 Checkpoints/
 
