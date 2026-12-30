@@ -1,0 +1,15 @@
+PASS Campaign Enhanced pause, held Z, cancellation, solo to CPU partner with port 2 disconnected
+PASS Campaign Enhanced full-health 2P start with port 2 disconnected, paused P1 Z controls P2 only
+PASS Campaign Original pause, held Z, cancellation, solo to CPU partner with port 2 disconnected
+PASS Campaign Original full-health 2P start with port 2 disconnected, paused P1 Z controls P2 only
+PASS Boss Rush Enhanced pause, held Z, cancellation, solo to CPU partner with port 2 disconnected
+PASS Boss Rush Enhanced full-health 2P start with port 2 disconnected, paused P1 Z controls P2 only
+PASS Boss Rush Original pause, held Z, cancellation, solo to CPU partner with port 2 disconnected
+PASS Boss Rush Original full-health 2P start with port 2 disconnected, paused P1 Z controls P2 only
+PASS independent and simultaneous handoff, live directional control, three-button fallback
+Enhanced firing frames, moving [12, 21] stationary [3546, 3640]
+PASS both CPUs run and fire and hold position to aim
+PASS CPU pair beat first boss unassisted and retained control through locked transition
+PASS two CPU knockouts, no automatic return, P1 authorization and one split per revival
+PASS two campaign CPU knockouts and requested revivals with port 2 disconnected
+Done

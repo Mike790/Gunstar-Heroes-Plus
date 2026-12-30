@@ -849,6 +849,11 @@ other_map:
         move.l #0x00080010,0xffff801c.w
         bra.w play
 distort:
+        .ifdef perf_scroll_ptr
+        | The wave rewrites plane A behind the stage 6 scroll cache.
+        | Force a real fill on the next call, even if the camera is still.
+        clr.l perf_scroll_ptr.w
+        .endif
         jsr 0x41a68.l
         | Preserve the arena origin when switching to line scrolling.
         lea 0xffffe460.w,a1
@@ -1090,13 +1095,30 @@ title_credits:
         lea 0x1b9ba.l,a2
         moveq #10,d4
         jsr 0x1b908.l
+        | A scanline can hold 20 sprites. Leave gaps between words
+        | instead of spending two more sprites on the blank tiles.
+        move.w #0x128,d3
+        lea mod_by(pc),a2
+        moveq #2,d4
+        bsr.s footer
+        move.w #0x148,d3
+        lea mod_by+8(pc),a2
+        moveq #1,d4
+        bsr.s footer
+        move.w #0x160,d3
+        lea mod_by+14(pc),a2
+        moveq #10,d4
+        bsr.s footer
+        move.w #0x90,d3
+        lea version_tiles(pc),a2
+        moveq #3,d4
+footer:
         lea 0xffffa100.w,a0
         move.w #0x150,d0
         moveq #0,d1
-        move.w #0x128,d3
-        lea mod_by(pc),a2
-        moveq #17,d4
         jmp 0x1b908.l
+version_tiles:
+        .word 0xe7d4,0xe7b6,0xe7fb,0xe7b8
 plus_sprites:
         .word 256,0xe00,0xe300,386, 256,0xa00,0xe30c,418, -1
 mod_by:
@@ -1164,6 +1186,17 @@ epilogue_text:
         blo.s original_text_ptr
         cmpi.w #0xac,d0
         bhi.s original_text_ptr
+        | The second portrait fades 95 frames after it appears. Type
+        | the full title before that fade and restore the usual cadence.
+        cmpi.w #0x98,d0
+        bne.s next_credit
+        move.w #1,0x50(a5)
+        bra.s custom_text
+next_credit:
+        cmpi.w #0x9c,d0
+        bne.s custom_text
+        move.w #4,0x50(a5)
+custom_text:
         lea credit_offsets-0x94(pc),a0
         movea.l (a0,d0.w),a0
         move.l a0,0x54(a5)
@@ -1198,8 +1231,8 @@ roll0:
         .word 0xffff
 
 roll1:
-        | PLUS 1.2
-        .word 0xfffa,0x510,0x1a,0x16,0x1f,0x1d,0x0,0x2,0x47,0x3
+        | GUNSTAR HEROES PLUS!
+        .word 0xfffa,0x510,0x11,0x1f,0x18,0x1d,0x1e,0xb,0x1c,0x0,0x12,0xf,0x1c,0x19,0xf,0x1d,0x0,0x1a,0x16,0x1f,0x1d,0x44
         .word 0xffff
 
 roll2:

@@ -1,0 +1,42 @@
+base12.bin
+Scene                  Pads  Updates  Misses  Mean lines  Compared to baseline / port
+Seven Force rematch       2     1800    1262      289.40
+Core Guard System         2     1200     846      277.53
+Golden Silver             2     1500    1054      289.66
+Airship                   2     1200     161      242.22
+Timeron                   2      550      52      215.38
+Campaign stage 1          2      900     400      259.00
+Campaign stage 3          2     1200     220      228.17
+Campaign stage 5          2     1000     413      256.30
+Campaign stage 6          2     1200     102      190.26
+Solo Seven Force          1     1800      82      231.62
+Gunstar Heroes Plus 1.3 Port.md
+Scene                  Pads  Updates  Misses  Mean lines  Compared to baseline / port
+Seven Force rematch       2     1800      16      222.21   1794
+Core Guard System         2     1200       1      209.01   1196
+Golden Silver             2     1500      52      233.87   1484
+Airship                   2     1200       1      202.90   1198
+Timeron                   2      550       0      171.25   550
+Campaign stage 1          2      900      84      205.48   892
+Campaign stage 3          2     1200       0      181.80   1197
+Campaign stage 5          2     1000       9      201.67   997
+Campaign stage 6          2     1200       0      148.66   1200
+Solo Seven Force          1     1800       1      190.23   1798
+rel13.bin
+Scene                  Pads  Updates  Misses  Mean lines  Compared to baseline / port
+Seven Force rematch       2     1800      10      220.24   1794 / 1800
+Core Guard System         2     1200       1      207.99   1196 / 1200
+Golden Silver             2     1500      46      232.83   1485 / 1499
+Airship                   2     1200       1      201.91   1198 / 1200
+Timeron                   2      550       0      170.47   550 / 550
+Campaign stage 1          2      900      62      202.18   893 / 897
+Campaign stage 3          2     1200       0      181.41   1197 / 1200
+Campaign stage 5          2     1000       8      199.68   999 / 998
+Campaign stage 6          2     1200       0      147.45   1200 / 1200
+Solo Seven Force          1     1800       1      188.29   1798 / 1800
+PASS 10240 signed offsets and 32 row pointers
+PASS 1024 collision cases against Plus 1.2, including output registers
+Total updates per build 12350
+Missed VBlanks in baseline, port and performance 4592 164 129
+Separate weapon sweep, 20 loadouts x 420 updates 3465 44 31
+PASS matching player, object, sprite and scroll CRCs at shared updates

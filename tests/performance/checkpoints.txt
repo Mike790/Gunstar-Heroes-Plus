@@ -1,0 +1,49 @@
+PASS 1 1 player Boss Rush ID 0
+PASS 2 1 player Boss Rush ID 5
+PASS 3 1 player Boss Rush ID 6
+PASS 4 1 player Boss Rush ID 7
+PASS 5 1 player Boss Rush ID 26
+PASS 6 1 player Boss Rush ID 30
+PASS 7 1 player Boss Rush ID 36
+PASS 8 1 player Boss Rush ID 40
+PASS 9 1 player Boss Rush ID 31
+PASS 10 1 player Boss Rush ID 9
+PASS 11 2 players Boss Rush ID 0
+PASS 12 2 players Boss Rush ID 5
+PASS 13 2 players Boss Rush ID 6
+PASS 14 2 players Boss Rush ID 7
+PASS 15 2 players Boss Rush ID 26
+PASS 16 2 players Boss Rush ID 30
+PASS 17 2 players Boss Rush ID 36
+PASS 18 2 players Boss Rush ID 40
+PASS 19 2 players Boss Rush ID 31
+PASS 20 2 players Boss Rush ID 9
+PASS 21 1 player Boss Rush ID 33
+PASS 22 1 player Boss Rush ID 34
+PASS 23 2 players Boss Rush ID 33
+PASS 24 2 players Boss Rush ID 34
+PASS 25 1 player title after ending
+PASS 26 2 players title after ending
+PASS 27 1 player Boss Rush ID 35
+PASS 28 2 players Boss Rush ID 35
+PASS 29 1 player Boss Rush ID 39
+PASS 30 2 players Boss Rush ID 39
+PASS 31 1 player campaign stage 1
+PASS 32 1 player campaign stage 2
+PASS 33 1 player campaign stage 3
+PASS 34 1 player campaign stage 4
+PASS 35 1 player campaign stage 5
+PASS 36 1 player campaign stage 6
+PASS 37 1 player campaign stage 7
+PASS 41 2 players campaign stage 1
+PASS 42 2 players campaign stage 2
+PASS 43 2 players campaign stage 3
+PASS 44 2 players campaign stage 4
+PASS 45 2 players campaign stage 5
+PASS 46 2 players campaign stage 6
+PASS 47 2 players campaign stage 7
+PASS 51 1 player Boss Rush ID 4
+PASS 52 2 players Boss Rush ID 4
+PASS 53 1 player Boss Rush ID 25
+PASS 54 2 players Boss Rush ID 25
+PASS 55 unassisted Seven Force replay in RetroArch, both CPUs entered Airship at 15 and 24 vitality

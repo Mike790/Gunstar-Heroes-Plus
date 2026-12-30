@@ -1,6 +1,7 @@
 # Genesis ROMs, local builds and save states
 *.md
 !README.md
+!PERFORMANCE.md
 *.bin
 *.gen
 *.smd
@@ -24,3 +25,5 @@ Checkpoints/
 *.o
 __pycache__/
 *.pyc
+!Gunstar-Heroes-Plus-1.3.ips
+/upstream/

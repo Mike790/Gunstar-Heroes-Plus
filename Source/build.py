@@ -8,7 +8,16 @@ p.add_argument('rom', type=Path)
 p.add_argument('--assembler', default='m68k-elf-as')
 p.add_argument('--objcopy', default='m68k-elf-objcopy')
 p.add_argument('--out', type=Path, default=here.parent)
+p.add_argument('--performance', type=Path, default=here.parent/'upstream', help='Pinned Genesis Improvement source checkout')
+p.add_argument('--port-only', action='store_true', help='Omit additional Plus speedups for comparison')
+p.add_argument('--linker', default='m68k-elf-ld')
+p.add_argument('--cpu', action='store_true', help=argparse.SUPPRESS)  # Old build commands still work.
 args = p.parse_args()
+label = '1.3 Port' if args.port_only else '1.3'
+import performance
+if not args.performance.is_dir():
+    p.error('Missing upstream checkout. Follow README.md or specify --performance PATH.')
+rush_flags = ['--defsym', f'perf_scroll_ptr={performance.RAM + 32}']
 src = args.rom.read_bytes()
 if hashlib.sha256(src).hexdigest() != BASE:
     raise SystemExit("Wrong ROM. Use the headerless USA dump matching the SHA-256 in README.")
@@ -18,9 +27,12 @@ with tempfile.TemporaryDirectory() as tmp:
     subprocess.run([args.objcopy, '-O', 'binary', obj, raw], check=True)
     code = raw.read_bytes()
     rushobj = Path(tmp)/'rush.o'
-    subprocess.run([args.assembler,'-m68000','--register-prefix-optional','-o',rushobj,here/'rush.s'],check=True)
+    subprocess.run([args.assembler,'-m68000','--register-prefix-optional',*rush_flags,'-o',rushobj,here/'rush.s'],check=True)
     subprocess.run([args.objcopy,'-O','binary',rushobj,raw],check=True)
     rush = raw.read_bytes()
+    subprocess.run([args.assembler,'-m68000','--register-prefix-optional','-o',obj,here/'cpu.s'],check=True)
+    subprocess.run([args.objcopy,'-O','binary',obj,raw],check=True)
+    cpu = raw.read_bytes()
 rom = bytearray(src)
 def patch(a,old,new):
     before,after = bytes.fromhex(old),bytes.fromhex(new)
@@ -47,7 +59,7 @@ for a,disp in [(0x1481e,'0af8'),(0x14ae6,'0830'),(0x14d92,'05ba'),(0x1506e,'02de
     patch(a,'4a6d00ca660000066100'+disp,'4eb9000'+fn+'60044e714e71')
 import sprites
 sprites.install(src, rom)
-# The second megabyte contains only the new mode and padding.
+# Boss Rush starts at the beginning of the second megabyte.
 patch(0x1a4,'000fffff','001fffff')
 if not 0<len(rush)<0x100000:
     raise ValueError('Boss Rush exceeds bank')
@@ -85,6 +97,19 @@ patch(0x1c5fe,'0008','000c')
 hook(0x1c63a,'59426700006c',0x2200,True)
 hook(0x1c34e,'6100027a61000648',0x2240)
 hook(0x1ca6c,'6100000a6100003a',0x22a0,True)
+end=performance.install(rom,src,len(rush),args)
+cpu_start = 0x120000
+if end > cpu_start or cpu_start + len(cpu) > len(rom):
+    raise ValueError("CPU code overlaps other modules or exceeds cartridge")
+end = cpu_start + len(cpu)
+rom[cpu_start:end] = cpu
+patch(0xc0c,'6100002861000076','4eb9001200004e71')
+patch(0xf224,'0000f24c','00120200')
+patch(0x1f616,'4eb90000a82a','4eb900120300')
+patch(0x1b5ea,'4eb900100000','4eb900120400')
+for cursor in (0x1b856,0x1b8ac):
+    patch(cursor,'0c780d0dff06','4eb9001204a0')
+patch(0xa840,'1b78f70700691b78f709006a1b78f70b006b','4ef900120440'+'4e71'*6)
 def checksum(data):
     return sum(t[0] for t in struct.iter_unpack('>H',data[512:])) & 65535
 rom[398:400]=checksum(rom).to_bytes(2,'big')
@@ -98,7 +123,6 @@ while i<len(src):
     while i<len(src) and src[i]!=rom[i] and i-start<65535:
         i+=1
     ips+=start.to_bytes(3,'big')+(i-start).to_bytes(2,'big')+rom[start:i]
-end=len(src)+len(rush)
 while i<end:
     n=min(end-i,65535)
     ips+=i.to_bytes(3,'big')+n.to_bytes(2,'big')+rom[i:i+n]
@@ -110,7 +134,7 @@ while i<len(rom):
 ips+=b'EOF'
 args.out.mkdir(exist_ok=True,parents=True)
 for ext,buf in [('md',rom),('ips',ips)]:
-    path=args.out/('Gunstar Heroes Plus 1.2.'+ext)
+    path=args.out/('Gunstar Heroes Plus '+label+'.'+ext)
     if path.resolve()==args.rom.resolve():
         raise ValueError('Choose a different output path')
     path.write_bytes(buf)

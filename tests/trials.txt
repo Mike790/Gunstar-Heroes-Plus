@@ -1,0 +1,148 @@
+rel13.bin Normal, two CPUs, weapons [0, 0] 9290 encounter 5 active mask 3 HP 40 78 boss state 0x44 boss HP 0 Both defeated at 5
+rel13.bin Normal, two CPUs, weapons [0, 1] 10040 encounter 5 active mask 2 HP 0 31 boss state 0x44 boss HP 0 Both defeated at 5
+rel13.bin Normal, two CPUs, weapons [0, 2] 8710 encounter 5 active mask 3 HP 46 41 boss state 0x44 boss HP 0 Both defeated at 5
+rel13.bin Normal, two CPUs, weapons [0, 3] 8310 encounter 5 active mask 3 HP 67 50 boss state 0x44 boss HP 0 Both defeated at 5
+rel13.bin Normal, two CPUs, weapons [1, 1] 8210 encounter 5 active mask 3 HP 55 63 boss state 0x44 boss HP 0 Stopped at 5 mode 60 after 6880 frames in this encounter
+rel13.bin Normal, two CPUs, weapons [1, 0] 8980 encounter 5 active mask 3 HP 28 49 boss state 0x44 boss HP 0 Both defeated at 5
+rel13.bin Normal, two CPUs, weapons [1, 2] 9070 encounter 5 active mask 3 HP 36 47 boss state 0x44 boss HP 0 Both defeated at 5
+rel13.bin Normal, two CPUs, weapons [1, 3] 9000 encounter 5 active mask 3 HP 57 51 boss state 0x44 boss HP 0 Both defeated at 5
+rel13.bin Normal, two CPUs, weapons [2, 2] 9310 encounter 5 active mask 3 HP 60 45 boss state 0x44 boss HP 0 Both defeated at 5
+rel13.bin Normal, two CPUs, weapons [2, 0] 9390 encounter 5 active mask 3 HP 10 21 boss state 0x44 boss HP 0 Both defeated at 5
+rel13.bin Normal, two CPUs, weapons [2, 1] 9200 encounter 5 active mask 1 HP 3 0 boss state 0x44 boss HP 0 Both defeated at 5
+rel13.bin Normal, two CPUs, weapons [2, 3] 8170 encounter 5 active mask 3 HP 74 51 boss state 0x44 boss HP 0 Both defeated at 5
+rel13.bin Normal, two CPUs, weapons [3, 3] 7460 encounter 5 active mask 3 HP 68 75 boss state 0x44 boss HP 0 Both defeated at 6
+rel13.bin Normal, two CPUs, weapons [3, 0] 7870 encounter 5 active mask 3 HP 74 69 boss state 0x44 boss HP 0 Both defeated at 5
+rel13.bin Normal, two CPUs, weapons [3, 1] 7940 encounter 5 active mask 3 HP 62 66 boss state 0x44 boss HP 0 Both defeated at 5
+rel13.bin Normal, two CPUs, weapons [3, 2] 8090 encounter 5 active mask 3 HP 80 43 boss state 0x44 boss HP 0 Both defeated at 5
+
+Full dual Fire run
+rel13.bin Normal, two CPUs, weapons [3, 3]
+0 encounter 0 active mask 3 HP 100 100 boss state 0x0 boss HP 0
+650 encounter 1 active mask 3 HP 100 100 boss state 0x4 boss HP 32767
+1120 encounter 1 active mask 3 HP 100 100 boss state 0x4 boss HP 32767
+1520 encounter 1 active mask 3 HP 98 100 boss state 0x8 boss HP 356
+1550 encounter 1 active mask 3 HP 98 98 boss state 0x8 boss HP 284
+1570 encounter 1 active mask 3 HP 98 96 boss state 0x8 boss HP 251
+1720 encounter 1 active mask 3 HP 98 96 boss state 0x10 boss HP 0
+2210 encounter 2 active mask 3 HP 98 96 boss state 0x0 boss HP 0
+2490 encounter 2 active mask 3 HP 95 96 boss state 0x0 boss HP 0
+2680 encounter 2 active mask 3 HP 95 96 boss state 0x0 boss HP 0
+3070 encounter 3 active mask 3 HP 95 96 boss state 0x0 boss HP 0
+3540 encounter 3 active mask 3 HP 95 96 boss state 0x4 boss HP 0
+4140 encounter 3 active mask 3 HP 95 96 boss state 0x60 boss HP 32767
+4740 encounter 3 active mask 3 HP 95 96 boss state 0x0 boss HP 0
+4960 encounter 4 active mask 3 HP 95 96 boss state 0x4 boss HP 34163
+5400 encounter 4 active mask 3 HP 95 96 boss state 0x4 boss HP 34163
+6000 encounter 4 active mask 3 HP 95 96 boss state 0x1c boss HP 34163
+6210 encounter 4 active mask 3 HP 92 96 boss state 0x20 boss HP 2405
+6290 encounter 4 active mask 3 HP 89 96 boss state 0x20 boss HP 2040
+6310 encounter 4 active mask 3 HP 86 96 boss state 0x20 boss HP 1975
+6330 encounter 4 active mask 3 HP 83 96 boss state 0x20 boss HP 1915
+6350 encounter 4 active mask 3 HP 80 96 boss state 0x20 boss HP 1850
+6360 encounter 4 active mask 3 HP 80 93 boss state 0x20 boss HP 1825
+6420 encounter 4 active mask 3 HP 80 90 boss state 0x20 boss HP 1705
+6440 encounter 4 active mask 3 HP 80 87 boss state 0x20 boss HP 1640
+6460 encounter 4 active mask 3 HP 80 84 boss state 0x20 boss HP 1575
+6480 encounter 4 active mask 3 HP 80 81 boss state 0x20 boss HP 1515
+6490 encounter 4 active mask 3 HP 80 78 boss state 0x20 boss HP 1490
+6600 encounter 4 active mask 3 HP 80 78 boss state 0x20 boss HP 975
+6650 encounter 4 active mask 3 HP 77 78 boss state 0x20 boss HP 735
+6710 encounter 4 active mask 3 HP 74 78 boss state 0x20 boss HP 480
+6720 encounter 4 active mask 3 HP 71 78 boss state 0x20 boss HP 445
+6770 encounter 4 active mask 3 HP 71 75 boss state 0x20 boss HP 240
+6850 encounter 4 active mask 3 HP 68 75 boss state 0x34 boss HP 0
+7200 encounter 4 active mask 3 HP 68 75 boss state 0x40 boss HP 0
+7460 encounter 5 active mask 3 HP 68 75 boss state 0x44 boss HP 0
+7940 encounter 5 active mask 3 HP 68 75 boss state 0x0 boss HP 0
+8540 encounter 5 active mask 3 HP 68 75 boss state 0x0 boss HP 0
+9140 encounter 5 active mask 3 HP 68 75 boss state 0x0 boss HP 0
+9740 encounter 5 active mask 3 HP 68 75 boss state 0x0 boss HP 0
+10340 encounter 5 active mask 3 HP 68 75 boss state 0x78 boss HP 3295
+10370 encounter 5 active mask 3 HP 58 65 boss state 0x80 boss HP 3190
+10740 encounter 5 active mask 3 HP 52 59 boss state 0x68 boss HP 2300
+10940 encounter 5 active mask 3 HP 52 59 boss state 0x78 boss HP 1584
+11100 encounter 5 active mask 3 HP 42 49 boss state 0x7c boss HP 799
+11400 encounter 5 active mask 3 HP 42 43 boss state 0x8c boss HP 52
+11410 encounter 5 active mask 3 HP 36 43 boss state 0x8c boss HP 46
+11510 encounter 5 active mask 3 HP 36 43 boss state 0x1c boss HP 4101
+11540 encounter 5 active mask 3 HP 36 43 boss state 0x20 boss HP 4101
+11570 encounter 5 active mask 3 HP 36 43 boss state 0x24 boss HP 4101
+12140 encounter 5 active mask 3 HP 36 43 boss state 0x98 boss HP 3076
+12570 encounter 5 active mask 3 HP 26 33 boss state 0xc8 boss HP 1766
+12740 encounter 5 active mask 3 HP 26 33 boss state 0x98 boss HP 1379
+13340 encounter 5 active mask 3 HP 26 33 boss state 0xb8 boss HP 124
+13530 encounter 5 active mask 3 HP 26 33 boss state 0x1c boss HP 4202
+13570 encounter 5 active mask 3 HP 26 33 boss state 0x24 boss HP 4202
+13600 encounter 5 active mask 3 HP 26 33 boss state 0x28 boss HP 4202
+13750 encounter 5 active mask 3 HP 25 33 boss state 0xec boss HP 4066
+13770 encounter 5 active mask 3 HP 24 32 boss state 0xec boss HP 4004
+13940 encounter 5 active mask 3 HP 24 32 boss state 0xf0 boss HP 3961
+14020 encounter 5 active mask 3 HP 23 31 boss state 0xf0 boss HP 3740
+14270 encounter 5 active mask 3 HP 22 31 boss state 0xf0 boss HP 3433
+14280 encounter 5 active mask 3 HP 22 30 boss state 0xf0 boss HP 3429
+14300 encounter 5 active mask 3 HP 21 30 boss state 0xf0 boss HP 3386
+14520 encounter 5 active mask 3 HP 20 29 boss state 0xf0 boss HP 2813
+14540 encounter 5 active mask 3 HP 20 29 boss state 0xf0 boss HP 2786
+14760 encounter 5 active mask 3 HP 19 28 boss state 0xf0 boss HP 2488
+15140 encounter 5 active mask 3 HP 19 28 boss state 0xe4 boss HP 1800
+15740 encounter 5 active mask 3 HP 19 28 boss state 0xe8 boss HP 530
+16000 encounter 5 active mask 3 HP 19 28 boss state 0x1c boss HP 4303
+16030 encounter 5 active mask 3 HP 19 28 boss state 0x1c boss HP 4303
+16070 encounter 5 active mask 3 HP 19 28 boss state 0x24 boss HP 4303
+16340 encounter 5 active mask 3 HP 19 28 boss state 0x104 boss HP 3583
+16940 encounter 5 active mask 3 HP 19 28 boss state 0x104 boss HP 2252
+17540 encounter 5 active mask 3 HP 19 28 boss state 0x130 boss HP 644
+17760 encounter 5 active mask 3 HP 19 28 boss state 0x1c boss HP 4504
+17800 encounter 5 active mask 3 HP 19 28 boss state 0x1c boss HP 4504
+17830 encounter 5 active mask 3 HP 19 28 boss state 0x24 boss HP 4504
+18140 encounter 5 active mask 3 HP 19 28 boss state 0x13c boss HP 3939
+18320 encounter 5 active mask 3 HP 15 28 boss state 0x13c boss HP 3320
+18390 encounter 5 active mask 3 HP 15 24 boss state 0x13c boss HP 3096
+18740 encounter 5 active mask 3 HP 15 24 boss state 0x13c boss HP 1719
+19340 encounter 5 active mask 3 HP 15 24 boss state 0x34 boss HP 0
+19490 encounter 5 active mask 3 HP 15 24 boss state 0x1c boss HP 0
+19520 encounter 5 active mask 3 HP 15 24 boss state 0x20 boss HP 0
+19550 encounter 5 active mask 3 HP 15 24 boss state 0x24 boss HP 0
+19860 encounter 6 active mask 3 HP 15 24 boss state 0x0 boss HP 0
+20210 encounter 6 active mask 3 HP 15 14 boss state 0x0 boss HP 0
+20240 encounter 6 active mask 3 HP 5 14 boss state 0x0 boss HP 0
+20350 encounter 6 active mask 3 HP 5 14 boss state 0x0 boss HP 0
+20790 encounter 6 active mask 3 HP 4 14 boss state 0x0 boss HP 0
+20950 encounter 6 active mask 3 HP 4 14 boss state 0x0 boss HP 0
+21550 encounter 6 active mask 3 HP 4 14 boss state 0x0 boss HP 0
+21960 encounter 6 active mask 3 HP 1 14 boss state 0x70 boss HP 0
+22150 encounter 6 active mask 3 HP 1 14 boss state 0x70 boss HP 0
+22560 encounter 6 active mask 3 HP 0 14 boss state 0x4 boss HP 1960
+22580 encounter 6 active mask 3 HP 0 14 boss state 0x4 boss HP 1941
+22700 encounter 6 active mask 2 HP 0 14 boss state 0xc boss HP 1757
+22750 encounter 6 active mask 2 HP 0 14 boss state 0x8 boss HP 1640
+22940 encounter 6 active mask 2 HP 0 13 boss state 0x20 boss HP 1537
+22960 encounter 6 active mask 2 HP 0 12 boss state 0x20 boss HP 1537
+22980 encounter 6 active mask 2 HP 0 11 boss state 0x20 boss HP 1537
+23010 encounter 6 active mask 2 HP 0 10 boss state 0x4 boss HP 1491
+23350 encounter 6 active mask 2 HP 0 10 boss state 0x34 boss HP 780
+23950 encounter 6 active mask 2 HP 0 10 boss state 0x2c boss HP 270
+24550 encounter 6 active mask 2 HP 0 10 boss state 0x64 boss HP 270
+25150 encounter 6 active mask 2 HP 0 10 boss state 0x60 boss HP 270
+25750 encounter 6 active mask 2 HP 0 10 boss state 0x5c boss HP 270
+26350 encounter 6 active mask 2 HP 0 10 boss state 0x34 boss HP 270
+26950 encounter 6 active mask 2 HP 0 10 boss state 0x30 boss HP 270
+27550 encounter 6 active mask 2 HP 0 10 boss state 0x4c boss HP 270
+28150 encounter 6 active mask 2 HP 0 10 boss state 0x64 boss HP 270
+28750 encounter 6 active mask 2 HP 0 10 boss state 0x60 boss HP 270
+29350 encounter 6 active mask 2 HP 0 10 boss state 0x34 boss HP 270
+29950 encounter 6 active mask 2 HP 0 10 boss state 0x34 boss HP 270
+30550 encounter 6 active mask 2 HP 0 10 boss state 0x2c boss HP 270
+31150 encounter 6 active mask 2 HP 0 10 boss state 0x64 boss HP 270
+31750 encounter 6 active mask 2 HP 0 10 boss state 0x60 boss HP 270
+32350 encounter 6 active mask 2 HP 0 10 boss state 0x5c boss HP 270
+32950 encounter 6 active mask 2 HP 0 10 boss state 0x34 boss HP 270
+33550 encounter 6 active mask 2 HP 0 10 boss state 0x30 boss HP 270
+34150 encounter 6 active mask 2 HP 0 10 boss state 0x4c boss HP 270
+34750 encounter 6 active mask 2 HP 0 10 boss state 0x64 boss HP 270
+35350 encounter 6 active mask 2 HP 0 10 boss state 0x60 boss HP 270
+35950 encounter 6 active mask 2 HP 0 10 boss state 0x0 boss HP 0
+36550 encounter 6 active mask 2 HP 0 10 boss state 0x0 boss HP 0
+36830 encounter 6 active mask 2 HP 0 0 boss state 0x0 boss HP 0
+36960 encounter 6 active mask 0 HP 0 0 boss state 0x0 boss HP 0
+Both defeated at 6

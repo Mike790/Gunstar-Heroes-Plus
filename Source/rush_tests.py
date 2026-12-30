@@ -120,13 +120,20 @@ def check(ram,run,save,load,put,title,audio_level):
     def arenas(count,start):
         setup(start,1,count)
         assert ram[0xf7e6]==3
-        run(56 if count==1 else 45,'R','R')
-        xs=set()
-        for _ in range(330):
-            run(1,'UB','UB')
-            if w(0xc980) and 0<w(0xc9a4)<1024:
-                xs.add(w(0xc990))
-        assert len(xs)>4, ('Papaya',count,len(xs))
+        # The starting RNG varies with load time. Probe two firing positions
+        # and require a full recoil in at least one of the individual runs.
+        entrance=save()
+        recoils=[]
+        for duration in ((56,52) if count==1 else (45,43)):
+            load(entrance)
+            run(duration,'R','R')
+            xs=set()
+            for _ in range(330):
+                run(1,'UB','UB')
+                if w(0xc980) and 0<w(0xc9a4)<1024:
+                    xs.add(w(0xc990))
+            recoils.append(len(xs))
+        assert max(recoils)>4, ('Papaya',count,recoils)
         setup(start,2,count)
         assert w(0xa928)==0x100 and w(0xa908)==0x3c0
         setup(start,7,count)
@@ -458,6 +465,9 @@ def check(ram,run,save,load,put,title,audio_level):
         run(230)
         assert w(0xa284)==8 and w(0xa286)==4
         assert any(w(a)==0xe300 for a in range(0xe004,0xe280,8))
+        footer = [(w(a+6), w(a+4)) for a in range(0xe000,0xe280,8) if w(a)==0x150]
+        assert len(footer)<=20 and all((0x90+8*i,tile) in footer for i,tile in
+                                     enumerate((0xe7d4,0xe7b6,0xe7fb,0xe7b8))), footer
         print('PASS',count,'player seven mod credits, no staff roll and Plus title',flush=True)
         print('PASS',count,'player 16 Palace tracks and Black intro',flush=True)
         print('PASS',count,'player continuous route to ending',flush=True)
