@@ -153,6 +153,41 @@ for fixed in (False,True):
 L.retro_unload_game()
 boot(target)
 title = save()
+def check_title_cursor():
+    # Follow the actual sprite links, including transparent tiles. The
+    # Genesis drops sprites past 20 entries or 320 pixels per scanline.
+    for key, row, right in [('',0,False),('D',1,False),('D',2,False),
+                            ('U',1,False),('R',1,True),('U',0,True)]:
+        run(4,key)
+        run(14)
+        seen = set()
+        for _ in range(60):
+            run()
+            assert word(0xa28a) == row*2
+            counts = [0]*224
+            widths = [0]*224
+            index = 0
+            for _ in range(80):
+                addr = 0xe000 + 8*index
+                y = (word(addr) & 511)-128
+                flags = word(addr+2)
+                w = 8*(1+((flags >> 10) & 3))
+                h = 8*(1+((flags >> 8) & 3))
+                for line in range(max(0,y),min(224,y+h)):
+                    counts[line] += 1
+                    widths[line] += w
+                index = flags & 127
+                if not index:
+                    break
+            assert index == 0 and max(counts) <= 20 and max(widths) <= 320, (key,row,max(counts),max(widths))
+            # The animated cursor is the final sprite in the list.
+            assert y == 156+16*row and word(addr+6)-128+w//2 == (188 if right else 52)
+            seen.add(word(addr+4) & 0x7ff)
+        assert seen == {0x400,0x406}, seen
+    print('PASS both cursor frames on all five title choices within sprite limits')
+
+check_title_cursor()
+load(title)
 menu = select()
 free = level(menu)
 load(title)

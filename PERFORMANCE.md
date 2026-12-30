@@ -1,4 +1,6 @@
-# Gunstar Heroes Plus 1.3
+# Gunstar Heroes Plus 1.3 performance results
+
+Version 1.4 retains the same gameplay code. The commands below use the current build filenames.
 
 Version 1.3 combines XeroShinobi's Plus features with the speed improvements and sample playback fix from [satelliteoflove's Genesis performance patch 1.1](https://github.com/satelliteoflove/gunstar-genesis-improvement/tree/7488544f52234890603fa8d262e1657a9daba937). It adds faster collision checks and faster movement calculations for the Seven Force rematch.
 
@@ -45,5 +47,5 @@ Follow the [build instructions](README.md#build-from-source) first. For the base
 
 ```sh
 python Source/build.py original.md --port-only --out build
-python Source/benchmark.py CORE base12.bin "build/Gunstar Heroes Plus 1.3 Port.md" "build/Gunstar Heroes Plus 1.3.md"
+python Source/benchmark.py CORE base12.bin "build/Gunstar Heroes Plus 1.4 Port.md" "build/Gunstar Heroes Plus 1.4.md"
 ```

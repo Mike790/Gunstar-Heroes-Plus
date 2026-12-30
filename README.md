@@ -1,19 +1,23 @@
-# Gunstar Heroes Plus 1.3
+# Gunstar Heroes Plus 1.4
 
 A Sega Genesis mod by **XeroShinobi**. Play the campaign or a 40-encounter Boss Rush solo, with a friend or with a CPU partner.
 
-**[Download the 1.3 IPS patch](Gunstar-Heroes-Plus-1.3.ips)**
+**[Download the 1.4 IPS patch](Gunstar-Heroes-Plus-1.4.ips)**
 
-## What's new in 1.3
+## What's new in 1.4
+
+The selection cursor now stays fully visible when you highlight **Options**. The **V1.4** label remains in the lower left. This update changes only the title screen and ROM checksum.
+
+## Included from 1.3
 
 - The standard game now includes the [performance improvements](PERFORMANCE.md) based on [satelliteoflove's work](https://github.com/satelliteoflove/gunstar-genesis-improvement). In ten emulator stress tests, missed refreshes fell from 4,592 in 1.2 to 129 in 1.3. Actual results depend on the scene.
 - Press **Z** to hand either player to the CPU. Both players start under manual control. CPU partners can switch firing styles with Enhanced controls and change rails against Seven Force.
-- Look for **V1.3** at the lower left of the title screen. The Boss Rush credits now read **Gunstar Heroes Plus!**
+- The Boss Rush credits read **Gunstar Heroes Plus!**
 
 ## Getting started
 
 1. Make a copy of your original, headerless **Gunstar Heroes (USA)** ROM. The supported image is 1,048,576 bytes with CRC32 `B813CF0D`.
-2. Apply the IPS patch once with an IPS patcher that supports ROM expansion. The patched image is 2,097,152 bytes with CRC32 `E1651026`.
+2. Apply the IPS patch once with an IPS patcher that supports ROM expansion. The patched image is 2,097,152 bytes with CRC32 `3E0389A9`.
 3. Start the patched game from a cold boot. In an emulator, select a six-button Genesis controller and map **Mode** to a button you can hold while firing.
 
 The original game, patched ROM, emulator and save states are excluded from this repository. Save states from earlier builds may be incompatible.
@@ -75,8 +79,8 @@ The build checks the input SHA-256 and produces a ROM and an IPS patch in `build
 | File | SHA-256 |
 | --- | --- |
 | Original USA ROM | `f177810ce614be21c1a9214c0ca4d8f8d357b04a497c02fae185e4b2f97b6b87` |
-| Plus 1.3 ROM | `cf846ef2a3a8bc87dbc0f6b6e02d6e186ea38c423508b8ccfb3b32625b033d50` |
-| Plus 1.3 IPS | `44b49420cb1987d6a71a48cee22e2a46c4435ea09c594e0f88a3af141a2fd4ec` |
+| Plus 1.4 ROM | `bc8f064d68435c9df2e6c8717db89407ff475e27452512221c4ea442db5d76c3` |
+| Plus 1.4 IPS | `ac7cf04f755a76e96d34ff577e60deafcccec919e6e1e69190c9ea7edd145f86` |
 
 ## Testing
 
@@ -87,9 +91,9 @@ The [CPU tests](tests/cpu.txt) cover handoff, both firing styles and manual part
 To repeat the checks, use a trusted Genesis Plus GX libretro core matching your Python architecture. Leave Python assertions enabled.
 
 ```sh
-python Source/verify_cpu.py "path/to/genesis_plus_gx_libretro.dll" "build/Gunstar Heroes Plus 1.3.md"
-python Source/verify.py "path/to/genesis_plus_gx_libretro.dll" "original.md" "build/Gunstar Heroes Plus 1.3.md"
-python Source/verify_original_route.py "path/to/genesis_plus_gx_libretro.dll" "original.md" "build/Gunstar Heroes Plus 1.3.md"
+python Source/verify_cpu.py "path/to/genesis_plus_gx_libretro.dll" "build/Gunstar Heroes Plus 1.4.md"
+python Source/verify.py "path/to/genesis_plus_gx_libretro.dll" "original.md" "build/Gunstar Heroes Plus 1.4.md"
+python Source/verify_original_route.py "path/to/genesis_plus_gx_libretro.dll" "original.md" "build/Gunstar Heroes Plus 1.4.md"
 ```
 
 Append `--trial 3` to the CPU test command to watch dual Fire. Use 0 for Force, 1 for Lightning, 2 for Chaser or 3 for Fire. Two digits select different weapons in player order.

@@ -50,8 +50,8 @@ PASS 2 player round 2 frames 320
 PASS 2 player round 3 frames 1301
 PASS 2 player round 4 frames 1411
 PASS 2 player round 5 frames 3031
-PASS 2 player round 6 frames 3964
-PASS 2 player round 7 frames 263
+PASS 2 player round 6 frames 3876
+PASS 2 player round 7 frames 262
 PASS 2 player round 9 frames 731
 PASS 2 player round 10 frames 451
 PASS 2 player round 11 frames 526

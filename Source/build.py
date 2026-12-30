@@ -13,7 +13,7 @@ p.add_argument('--port-only', action='store_true', help='Omit additional Plus sp
 p.add_argument('--linker', default='m68k-elf-ld')
 p.add_argument('--cpu', action='store_true', help=argparse.SUPPRESS)  # Old build commands still work.
 args = p.parse_args()
-label = '1.3 Port' if args.port_only else '1.3'
+label = '1.4 Port' if args.port_only else '1.4'
 import performance
 if not args.performance.is_dir():
     p.error('Missing upstream checkout. Follow README.md or specify --performance PATH.')

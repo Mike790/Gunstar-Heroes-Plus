@@ -466,8 +466,8 @@ def check(ram,run,save,load,put,title,audio_level):
         assert w(0xa284)==8 and w(0xa286)==4
         assert any(w(a)==0xe300 for a in range(0xe004,0xe280,8))
         footer = [(w(a+6), w(a+4)) for a in range(0xe000,0xe280,8) if w(a)==0x150]
-        assert len(footer)<=20 and all((0x90+8*i,tile) in footer for i,tile in
-                                     enumerate((0xe7d4,0xe7b6,0xe7fb,0xe7b8))), footer
+        assert len(footer)==19 and all((0x88+8*i,tile) in footer for i,tile in
+                                     enumerate((0xe7d4,0xe7b6,0xe7fb,0xe7b9))), footer
         print('PASS',count,'player seven mod credits, no staff roll and Plus title',flush=True)
         print('PASS',count,'player 16 Palace tracks and Black intro',flush=True)
         print('PASS',count,'player continuous route to ending',flush=True)

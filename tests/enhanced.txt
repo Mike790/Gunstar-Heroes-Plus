@@ -1,3 +1,4 @@
+PASS both cursor frames on all five title choices within sprite limits
 PASS Config wrap, both cursors, A/B/C mappings, simultaneous presses and re-entry
 PASS Original and Enhanced in campaign solo and co-op
 PASS Original and Enhanced in Boss Rush solo and co-op

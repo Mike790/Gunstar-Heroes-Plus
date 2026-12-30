@@ -1095,34 +1095,25 @@ title_credits:
         lea 0x1b9ba.l,a2
         moveq #10,d4
         jsr 0x1b908.l
-        | A scanline can hold 20 sprites. Leave gaps between words
-        | instead of spending two more sprites on the blank tiles.
-        move.w #0x128,d3
-        lea mod_by(pc),a2
-        moveq #2,d4
-        bsr.s footer
-        move.w #0x148,d3
-        lea mod_by+8(pc),a2
-        moveq #1,d4
-        bsr.s footer
-        move.w #0x160,d3
-        lea mod_by+14(pc),a2
-        moveq #10,d4
-        bsr.s footer
-        move.w #0x90,d3
-        lea version_tiles(pc),a2
-        moveq #3,d4
-footer:
-        lea 0xffffa100.w,a0
-        move.w #0x150,d0
-        moveq #0,d1
-        jmp 0x1b908.l
-version_tiles:
-        .word 0xe7d4,0xe7b6,0xe7fb,0xe7b8
+        lea footer_sprites(pc),a0
+        jmp 0x222c.l
 plus_sprites:
         .word 256,0xe00,0xe300,386, 256,0xa00,0xe30c,418, -1
-mod_by:
-        .word 0xe7cb,0xe7cd,0xe7c2,0x0,0xe7c0,0xe7d7,0x0,0xe7d6,0xe7c3,0xe7d0,0xe7cd,0xe7d1,0xe7c6,0xe7c7,0xe7cc,0xe7cd,0xe7c0,0xe7c7
+footer_sprites:
+        | The Options cursor is drawn last and reaches scanline 211.
+        | Keep the footer at 19 sprites on lines 208-215 and to the
+        | left of the widest cursor frame (x=40) for the version.
+        | V1.4
+        .word 336,0,0xe7d4,136, 336,0,0xe7b6,144, 336,0,0xe7fb,152, 336,0,0xe7b9,160
+        | MOD BY
+        .word 336,0,0xe7cb,296, 336,0,0xe7cd,304, 336,0,0xe7c2,312
+        .word 336,0,0xe7c0,328, 336,0,0xe7d7,336
+        | XEROSHINOBI. H and I are consecutive font tiles, so a single
+        | two-tile sprite draws both without any new graphics in VRAM.
+        .word 336,0,0xe7d6,352, 336,0,0xe7c3,360, 336,0,0xe7d0,368
+        .word 336,0,0xe7cd,376, 336,0,0xe7d1,384, 336,0x400,0xe7c6,392
+        .word 336,0,0xe7cc,408, 336,0,0xe7cd,416, 336,0,0xe7c0,424, 336,0,0xe7c7,432
+        .word -1
 
 .org 0x2900
 | Reuse the two counter-rotating lines and letter patterns of the
